@@ -94,6 +94,8 @@ follow the template of merge sort wherein modifications are generally made in th
         return count
     }
 
+the call stack for divide and conquer algo is log n bcoz the list is divided into two halves at every recursive step. eg. we have 8 elements. first recursive branch reaches a base case after 3 divisions. the second branch is processed afterward; thus every recursive call stores state of 4 active calls(includg base case) thus log n is the call stack
+
 
 3) String JS methods
 
@@ -218,7 +220,7 @@ Exactly K variation: is based on formula Exactly K = At most K âˆ’ At most (K âˆ
     }
 
 
-4) `Backtra`cking template - 
+4) `Backtracking template - 
 
 def backtrack(params):
     if base_case_condition:
@@ -242,6 +244,8 @@ How do you develop the intuition for recursive parameters?
 - Don't start by asking: "What parameters should my recursive function have?"
 
 - Instead ask: "What information do I need to remember to describe where I am in the problem?", "What is changing on every recursive call?"
+
+Why calculate recursive call stack? every time a function calls itself, the current function's execution is paused until the recursive call returns. the computer needs to remember which function was called, its local variables, where execution should resume after the recursive call finishes. this info is stored in call stack and each active recursive call occupies some memory
 
 If asked to find unique subsets or combinations from duplicate array, use formula
 
