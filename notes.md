@@ -705,7 +705,7 @@ Delete at tail	            O(n)
 
 useful for DFS
 
-Monotonic stack - A monotonic stack is a specialized stack data structure that keeps its elements in a strictly sorted order—either continuously increasing or decreasing
+Monotonic stack - A monotonic stack is a specialized stack data structure that keeps its elements in a strictly sorted order—either continuously increasing or decreasing; when monotonically increasing, elements are maintained in increasing order from bottom to top thus 0th idx holds smallest
 
 `Basic syntax 
 
