@@ -743,6 +743,31 @@ function nextGreater(nums) {
     return result;
 }
 
+
+function previousSmallerElement(arr) {
+  const n = arr.length;
+  const result = new Array(n).fill(-1);
+  const stack = []; // Stores elements in strictly increasing order
+
+  for (let i = 0; i < n; i++) {
+    // Pop elements from the stack that are greater than or equal to the current element
+    while (stack.length > 0 && stack[stack.length - 1] >= arr[i]) {
+      stack.pop();
+    }
+
+    // If the stack is not empty, the top element is the nearest smaller element on the left
+    if (stack.length > 0) {
+      result[i] = stack[stack.length - 1];
+    }
+
+    // Push the current element onto the stack for subsequent iterations
+    stack.push(arr[i]);
+  }
+
+  return result;
+}
+
+
 `Greedy + Stack (eg. "Remove some elements to make the result smallest/largest.")
 
 function removeKdigits(num, k) {
