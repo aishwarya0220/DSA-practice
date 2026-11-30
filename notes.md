@@ -836,7 +836,7 @@ const value = queue[front++]; // dequeue(O(1)); value references to the element 
 const size = queue.length - front;
 const isEmpty = front === queue.length;
 
-`Monotonic Queue or deque
+`Monotonic Queue or deque(pronounced as deck)
 
 normal queue : 
                 add → back
@@ -847,35 +847,29 @@ deque(double-ended queue) :
                 add/remove → back
 
 
-function maxSlidingWindow(nums, k) {
-    const deque = [];
-    let front = 0;
-
+function monotonicQueue(nums, k) {
+    const dq = []; // stores indices
+    let head = 0;
     const result = [];
 
     for (let i = 0; i < nums.length; i++) {
 
-        // Remove elements outside the window
-        while (
-            front < deque.length &&
-            deque[front] <= i - k
-        ) {
-            front++;
+        // 1. Remove elements outside the window
+        while (head < dq.length && dq[head] <= i - k) {
+            head++;
         }
 
-        // Remove smaller elements
-        while (
-            front < deque.length &&
-            nums[deque[deque.length - 1]] <= nums[i]
-        ) {
-            deque.pop();
+        // 2. Maintain decreasing order
+        while (head < dq.length && nums[dq[dq.length - 1]] <= nums[i]) {
+            dq.pop();
         }
 
-        deque.push(i);
+        // 3. Push current index
+        dq.push(i);
 
-        // Window is ready
+        // 4. Get maximum once window is formed
         if (i >= k - 1) {
-            result.push(nums[deque[front]]);
+            result.push(nums[dq[head]]);
         }
     }
 
