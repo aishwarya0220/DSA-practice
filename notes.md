@@ -885,6 +885,161 @@ Search	        O(n)
 Space	        O(n)
 
 
+# Greedy
+
+algorithmic approach where you make the best possible choice at the current step, hoping that these locally optimal choices lead to a globally optimal solution; 
+
+- sorting + greedy: Sort the input based on a greedy criterion, then make the best choice in that order; 
+
+
+function greedySort(arr) {
+    arr.sort((a, b) => /* greedy comparator */);
+
+    let result = 0;
+    let state = /* initial state */;
+
+    for (const item of arr) {                       // usually [start, end] of input
+        if (/* valid greedy choice */) {
+            // Make the choice
+            result++;
+
+            // Update state
+        }
+    }
+
+    return result;                                  // O(n logn)
+}
+
+- interval greedy: sort intervals then make dcsn based on their start or end times
+
+function intervalGreedy(intervals) {
+    intervals.sort((a, b) => a[1] - b[1]);
+
+    let result = 0;
+    let boundary = -Infinity;
+
+    for (const [start, end] of intervals) {
+        if (start >= boundary) {
+            // Accept interval
+            boundary = end;
+        } else {
+            // Reject interval
+            result++;
+        }
+    }
+
+    return result;
+}
+
+- two pointers + greedy: skipped
+
+- heap + greedy: Use a priority queue to repeatedly extract the best available candidate
+
+// MinHeap implementation
+class MinHeap {
+    constructor() {
+        this.heap = [];
+    }
+
+    push(val) {
+        this.heap.push(val);
+        let i = this.heap.length - 1;
+
+        while (i > 0) {
+            let p = Math.floor((i - 1) / 2);
+
+            if (this.heap[p] <= this.heap[i]) break;
+
+            [this.heap[p], this.heap[i]] =
+                [this.heap[i], this.heap[p]];
+
+            i = p;
+        }
+    }
+
+    pop() {
+        if (!this.heap.length) return null;
+
+        const min = this.heap[0];
+        const last = this.heap.pop();
+
+        if (this.heap.length) {
+            this.heap[0] = last;
+            let i = 0;
+
+            while (true) {
+                let left = 2 * i + 1;
+                let right = 2 * i + 2;
+                let smallest = i;
+
+                if (
+                    left < this.heap.length &&
+                    this.heap[left] < this.heap[smallest]
+                ) smallest = left;
+
+                if (
+                    right < this.heap.length &&
+                    this.heap[right] < this.heap[smallest]
+                ) smallest = right;
+
+                if (smallest === i) break;
+
+                [this.heap[i], this.heap[smallest]] =
+                    [this.heap[smallest], this.heap[i]];
+
+                i = smallest;
+            }
+        }
+
+        return min;
+    }
+
+    size() {
+        return this.heap.length;
+    }
+}
+
+function connectSticks(sticks) {
+    const heap = new MinHeap();
+
+    for (const stick of sticks) {
+        heap.push(stick);
+    }
+
+    let cost = 0;
+
+    while (heap.size() > 1) {
+        const a = heap.pop();
+        const b = heap.pop();
+
+        const sum = a + b;
+        cost += sum;
+
+        heap.push(sum);
+    }
+
+    return cost;
+}
+
+- greedy on reachability: Maintain the farthest position you can reach and expand your reachable range
+
+- greedy on arrays: Make a locally optimal decision at every array position while maintaining some running state
+
+function arrayGreedy(nums) {
+    let state = /* initial state */;
+    let result = /* initial result */;
+
+    for (const num of nums) {
+        state = /* update state */;
+
+        result = /* update best answer */;
+    }
+
+    return result;
+}
+
+- greedy on graphs: prims, kruskal, dijkstra
+
 # Trees
 
 - Creating a tree node -
