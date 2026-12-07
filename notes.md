@@ -253,7 +253,7 @@ If asked to find unique subsets or combinations from duplicate array, use formul
         continue
     }
 
-allows to check duplicates as child node(lower recursion depth) for the first occurrence but prevents duplicates to act as root node(same recursion depth). eg. [1,1,2] k = 3, startIdx is 0 for the root and each recursive call starts with its own startIdx as i+1; when the root is finally done with its own recursive calls, it moves to next iteration where finally i(1) > 0 and [i] === [i-1] so we skip the duplicate 1 to act as root(if allowed would generate duplicate combinations) and i=2 acts as the new
+allows to check duplicates as child node(lower recursion depth) for the first occurrence but prevents duplicates to act as root node(same recursion depth). eg. [1,1,2] k = 3, startIdx is 0 for the root and each recursive call starts with its own startIdx as i+1; when the root is finally done with its own recursive calls, it moves to next iteration where finally i(1) > 0 and [i] === [i-1] so we skip the duplicate 1 to act as root(if allowed would generate duplicate combinations) and i=2 acts as the new. with i incrementing to 1 after 1st recursive call ends, even though i = startIdx, they both are different variables and startIdx remains 0 bcoz it isnt reassigned(usually done by recursive call). for(let i = startIdx; ...), this means "Initialize i with the current value of startIdx.". it doesnt mean "Make i and startIdx the same variable.". think of it as: let startIdx = 0; let i = startIdx. Changing i doesn't change startIdx.
 
 For permutation problems, since we use 
 
@@ -1492,76 +1492,74 @@ Update index i to the child's index and repeat the loop downward until the node 
 - Min heap template
 
         class MinHeap {
-        constructor() {
-            this.heap = [];
-        }
-
-        peek() {
-            return this.heap[0];
-        }
-
-        size() {
-            return this.heap.length;
-        }
-
-        push(value) {
-            this.heap.push(value);
-            this.bubbleUp();
-        }
-
-        pop() {
-            if (this.heap.length === 0) return undefined;
-            if (this.heap.length === 1) return this.heap.pop();
-
-            const root = this.heap[0];                              // saves the root
-
-            this.heap[0] = this.heap.pop();                         // overwriting 0th index by popped value
-            this.bubbleDown();
-
-            return root;                                            // returns 0th element which was earlier saved
-        }
-
-        bubbleUp() {
-            let i = this.heap.length - 1;
-
-            while (i > 0) {
-            const parent = Math.floor((i - 1) / 2);
-
-            if (this.heap[parent] <= this.heap[i]) break;
-
-            [this.heap[parent], this.heap[i]] =
-                [this.heap[i], this.heap[parent]];
-
-            i = parent;
-            }
-        }
-
-        bubbleDown() {
-            let i = 0;
-            const n = this.heap.length;
-
-            while (true) {                                                  // cr8s an infinite loop which has to be stopped by adding a return or break
-            let smallest = i;                                               // line in the loop
-
-            const left = 2 * i + 1;
-            const right = 2 * i + 2;
-
-            if (left < n && this.heap[left] < this.heap[smallest]) {
-                smallest = left;
+            constructor() {
+                this.heap = [];
             }
 
-            if (right < n && this.heap[right] < this.heap[smallest]) {
-                smallest = right;
+            peek() {
+                return this.heap[0];
             }
 
-            if (smallest === i) break;
-
-            [this.heap[i], this.heap[smallest]] =
-                [this.heap[smallest], this.heap[i]];
-
-            i = smallest;
+            size() {
+                return this.heap.length;
             }
-        }
+
+            push(value) {
+                this.heap.push(value);
+                this.bubbleUp();
+            }
+
+            pop() {
+                if (this.heap.length === 0) return undefined;
+                if (this.heap.length === 1) return this.heap.pop();
+
+                const root = this.heap[0];                              // saves the root
+
+                this.heap[0] = this.heap.pop();                         // overwriting 0th index by popped value
+                this.bubbleDown();
+
+                return root;                                            // returns 0th element which was earlier saved
+            }
+
+            bubbleUp() {
+                let i = this.heap.length - 1;
+
+                while (i > 0) {
+                    const parent = Math.floor((i - 1) / 2);
+
+                    if (this.heap[parent] <= this.heap[i]) break;
+
+                    [this.heap[parent], this.heap[i]] = [this.heap[i], this.heap[parent]];
+
+                    i = parent;
+                }
+            }
+
+            bubbleDown() {
+                let i = 0;
+                const n = this.heap.length;
+
+                while (true) {                          // cr8s an infinite loop which has to be stopped by adding a return or break
+                    let smallest = i;                       // line in the loop
+
+                    const left = 2 * i + 1;
+                    const right = 2 * i + 2;
+
+                    if (left < n && this.heap[left] < this.heap[smallest]) {
+                        smallest = left;
+                    }
+
+                    if (right < n && this.heap[right] < this.heap[smallest]) {
+                        smallest = right;
+                    }
+
+                    if (smallest === i) break;
+
+                    [this.heap[i], this.heap[smallest]] = [this.heap[smallest], this.heap[i]];
+
+                    i = smallest;
+                }
+            }
         }
 
 - Heap with custom comparator
