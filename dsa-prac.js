@@ -1864,4 +1864,4 @@
 
 
 
-// Shifted to full time leetcode //
+// Shifted to leetcode //

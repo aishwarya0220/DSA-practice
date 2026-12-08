@@ -1661,6 +1661,41 @@ const heap = new Heap((a, b) => a.distance - b.distance);
     console.log(heap.pop());
     // { node: "B", distance: 3 }
 
+- bottom-up heap construction: uses O(N) space instead of O(n log n). this is bcoz the inner loop collectively performs O(n) work. for eg. a tree with 15 nodes, 8 leaf nodes dont perform any swap. their parents(4) may perform atmost 1 swap. their parents(2) may perform atmost 2 swaps and their parent(root) may perform atmost 3 swaps. thus 1*3 + 2*2 + 4*1 = 11 operations. which is lesser than the length of the array/tree. thus we can aggregate that each outer loop conducts only O(1) operation. thus O(n) of outer loop + O(n) collectively for inner loop makes the algorithm take O(N) time. 
+
+class Solution {
+    buildMinHeap(nums) {
+        const n = nums.length
+
+        const node = Math.floor(n/2)-1
+
+        for(let i = node; i >= 0; i--){
+            let current = i
+
+            while(true){
+                let smallest = current
+
+                const left = 2 * current + 1
+                const right = 2 * current + 2
+
+                if(left < n && nums[left] < nums[smallest]){
+                    smallest = left
+                }
+
+                if(right < n && nums[right] < nums[smallest]){
+                    smallest = right
+                }
+
+                if(smallest === current) break
+
+                [nums[smallest], nums[current]] = [nums[current], nums[smallest]]
+
+                current = smallest
+            }
+        }
+    }
+}
+
 
 - Top K elements
 
@@ -1678,40 +1713,52 @@ const heap = new Heap((a, b) => a.distance - b.distance);
 
 - - Quickselect algo (solves top k type Qs in O(n) and O(1) rather than O(n log k) and O(k))
 
-function quickSelect(nums, target) {
-    let left = 0;
-    let right = nums.length - 1;
+the algorithm works on the same principles as quicksort which picks a pivot and sorts both side recursively. quickselect is a optimized algo which sorts only one side, specifically the one which could potentially have our kth largest/smallest element. includes partitioning ops for each iteration as it helps eliminate a large portion of the array without sorting the entire array. After partitioning, we know exactly where the pivot belongs in the sorted array, even though the entire array is not sorted. dutch flag is preferred as it handles duplicates very well.
 
-    while (left <= right) {
-        const pivotIndex = partition(nums, left, right);
+    function quickSelect(nums, k){
+        let low = 0
+        let high = nums.length-1
 
-        if (pivotIndex === target) {
-            return nums[pivotIndex];
-        }
+        while(low <= high){
+            const [lt, gt] = partition(low, high)
 
-        if (pivotIndex > target) {
-            right = pivotIndex - 1;
-        } else {
-            left = pivotIndex + 1;
-        }
-    }
-}
-
-function partition(nums, left, right) {
-    const pivot = nums[right];                                      // another approach will includes using math.random is used for
-    let i = left;                                                   // avoiding O(n^2) in worst cases(wherein work done reduces in 
-                                                                    // manner of n, n-1, n-2 instead of n, n/2, n/4...)
-    for (let j = left; j < right; j++) {                            // randomization doesnt eliminate O(n^2) but makes it unlikely
-        if (nums[j] <= pivot) {
-            [nums[i], nums[j]] = [nums[j], nums[i]];                // this is lomuto partitioning; easy but struggles with duplicates(tle); better to
-            i++;                                                    // use dutch flag
+            if(lt > k){
+                high = lt - 1
+            }else if(gt < k){
+                low = gt + 1
+            }else{
+                return nums[k]
+            }
         }
     }
 
-    [nums[i], nums[right]] = [nums[right], nums[i]];
+    function partition(low, high){      // returns a range of lt, gt which indicates the sorted index of our pivot. range helps in duplicate handling
+        const pivot = nums[low + Math.floor(Math.random() * (high-low+1))]      // avoids picking a bad sequence again and again
 
-    return i;
-}
+        let lt = low
+        let mid = low
+        let gt = high
+
+        while(mid <= gt){
+            if(nums[mid] < pivot){
+
+                [nums[lt], nums[mid]] = [nums[mid], nums[lt]];
+
+                lt++
+                mid++
+
+            }else if(nums[mid] > pivot){
+
+                [nums[gt], nums[mid]] = [nums[mid], nums[gt]];
+
+                gt--
+
+            }else{
+                mid++
+            }
+        }
+        return [lt, gt]
+    }
 
 // kth smallest
 function kthSmallest(nums, k) {
