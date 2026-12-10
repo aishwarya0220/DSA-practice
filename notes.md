@@ -1131,9 +1131,8 @@ This creates -
 
 - Complexities 
 
-Traversal - TC = O(n) & SC = O(h);      h = height
-
-SC = O(log n) for balanced tree, O(n) for skewed tree
+Traversal - TC = O(n) & SC = O(height);             
+space here is generally auxiliary(extra memory used by the algorithm, excluding the input tree itself); in the case of tree, it usually relates to the recursion stack/depth. thus SC = O(log n) for balanced tree, O(n) for skewed tree
 
 - BFS --
 
@@ -1667,7 +1666,7 @@ class Solution {
     buildMinHeap(nums) {
         const n = nums.length
 
-        const node = Math.floor(n/2)-1
+        const node = Math.floor(n/2)-1                  // gets last non-leaf node
 
         for(let i = node; i >= 0; i--){
             let current = i
