@@ -1172,19 +1172,25 @@ Traversal - TC = O(n) & SC = O(w);      w = width
 
 - Tree recursion patterns
 
-- - Return something(eg. max/min depth, sum of nodes, number of nodes)
+- - Bottom-up recursion/Return something(eg. max/min depth, sum of nodes, number of nodes)
 
-    function maxDepth(root) {
-        if (root === null) {
-            return 0;
+    function solve(node) {
+        // 1. Base case
+        if (!node) {
+            return BASE_VALUE;
         }
 
-        const left = maxDepth(root.left);
-        const right = maxDepth(root.right);
+        // 2. Ask children
+        const left = solve(node.left);
+        const right = solve(node.right);
 
-        return 1 + Math.max(left, right);
+        // 3. Combine their answers with current node
+        const result = /* combine */;
+
+        // 4. Return information to parent
+        return result;
     }
-
+    
     how the call stack works: it dives deep into the left side first(depends on sequence of function calls; in above code left is called first), pauses, handles the base cases, pops back up to check the right side of that subtree, finishes the node, and then finally moves to the root's right side. That is the exact definition of a Depth-First Search (DFS).
 
     About 1 + Math.max(left, right) - Math.max(0,0) only happens at the bottom: The 0 values only come into play when a node points to null (i.e., it has no children). Higher nodes use the results of their children: As the recursion climbs back up, the left and right variables hold the actual depths returned by the subtrees below them, not 0. for eg. [1,2,3,4,5] 2 receives 1 from its leaf node 4(1 + (0,0)) and thus node 2 = (1 + (1,0)) and root receives 1+2 = 3 from left subtree.
