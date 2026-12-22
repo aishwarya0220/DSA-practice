@@ -1997,7 +1997,7 @@ function findWords(board, words) {
 # Graphs
 
 - graphs look like trees when you first see them, but the code must account for something trees usually don't have: a node can be reached through multiple paths, and cycles can bring you back to a node you've already seen
-
+q
     grid = [                            // referred as adjacency matrix; 1 represents an edge exists b/w them
     [1, 1, 0],                          // ez but consumes v^2 space thus adjacency list is preferred
     [1, 0, 0],
@@ -2006,9 +2006,9 @@ function findWords(board, words) {
 
 - DFS
 
-function dfs(node, graph, visited) {            // adjacency node
+function dfs(node, graph, visited) {            // adjacency lists
     // Already visited?
-    if (visited.has(node)) {                    // to avoid infinite loop in a cyclical graph
+    if (visited.has(node)) {                    // to avoid infinite loop in a cyclical graph. could use an arr if constraints allow
         return;                                 // backtracks
     }
 
@@ -2024,17 +2024,6 @@ function dfs(node, graph, visited) {            // adjacency node
     }
 }
 
-function dfs(node, adj, visited) {              // adjacency list
-    visited[node] = true;
-
-    console.log(node); // Process the current node
-
-    for (let neighbor of adj[node]) {
-        if (!visited[neighbor]) {
-            dfs(neighbor, adj, visited);
-        }
-    }
-}
 
 const edges = [[1, 2], [1, 3], [2, 3]];
 
@@ -2112,7 +2101,7 @@ dfs(graph, 0, visited, result);
 
 - BFS                                   // commonly used for shortest path in unweighted graphs
 
-function bfs(start, graph) {                // adjacency node
+function bfs(start, graph) {                // adjacency list
     const queue = [start];                          
     const visited = new Set([start]);
 
