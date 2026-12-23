@@ -2244,7 +2244,7 @@ function shortestPath(start, graph) {
     return -1;
 }
 
-- multisource bfs(start processing from multiple starting nodes instead of just one)
+- multisource bfs(start processing from multiple starting nodes instead of just one): source is the region/cells from which our answer is already known. eg. rotten oranges or 0 in 01 matrix(since 0's answer is always 0)
 
 function multiSourceBFS(grid) {
     const m = grid.length;
