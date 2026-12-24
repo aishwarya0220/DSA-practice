@@ -2006,7 +2006,7 @@ q
 
 - DFS
 
-function dfs(node, graph, visited) {            // adjacency lists
+function dfs(node, graph, visited) {            // adjacency lists. undirected graphs
     // Already visited?
     if (visited.has(node)) {                    // to avoid infinite loop in a cyclical graph. could use an arr if constraints allow
         return;                                 // backtracks
@@ -2027,7 +2027,7 @@ function dfs(node, graph, visited) {            // adjacency lists
 
 const edges = [[1, 2], [1, 3], [2, 3]];
 
-// Build adjacency list                         // from i/p of an array of edges
+// Build adjacency list (undirected graph)                         // from i/p of an array of edges
 const adj = {};
 
 for (let [u, v] of edges) {
@@ -2035,11 +2035,19 @@ for (let [u, v] of edges) {
     if (!adj[v]) adj[v] = [];
 
     adj[u].push(v);
-    adj[v].push(u); // Undirected graph
+    adj[v].push(u);
 }
 
 const visited = {};
 dfs(1, adj, visited);
+
+// Build adjacency list (directed graph)
+const adj = Array.from({ length: n }, () => []);
+
+for (const [u, v] of edges) {
+    adj[u].push(v);                     // Directed edge: u → v
+}
+
 
 function dfs(grid, row, col, visited) {         // DFS on 2d grid
     const rows = grid.length;
